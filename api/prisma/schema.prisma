@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum ServiceOrderStatus {
+  open
+  in_progress
+  done
+}
+
+model User {
+  id             Int            @id @default(autoincrement())
+  email          String         @unique
+  senha          String
+  createdAt      DateTime       @default(now())
+}
+
+model Client {
+  id             Int            @id @default(autoincrement())
+  name           String
+  phone          String
+  email          String
+  createdAt      DateTime       @default(now())
+  serviceOrders  ServiceOrder[]
+}
+
+model ServiceOrder {
+  id          Int               @id @default(autoincrement())
+  clientId    Int
+  device      String
+  issue       String
+  status      ServiceOrderStatus @default(open)
+  createdAt   DateTime          @default(now())
+
+  client      Client            @relation(fields: [clientId], references: [id])
+}
