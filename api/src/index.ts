@@ -1,5 +1,5 @@
 import 'dotenv/config'
-import { app } from './config/expressConfig';
+import { app } from './config/expressConfig.js';
 
 if (!process.env.JWT_SECRET) {
   throw new Error('JWT_SECRET não definido nas variáveis de ambiente')

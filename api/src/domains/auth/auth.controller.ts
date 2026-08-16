@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 
-import { authService } from "./auth.service";
-import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from "../../utils/token";
+import { authService } from "./auth.service.js";
+import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from "../../utils/token.js";
 
 class AuthController {
     async register(req: Request, res: Response) {

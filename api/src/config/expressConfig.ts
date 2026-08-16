@@ -1,9 +1,9 @@
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-import clientsRoutes from "../domains/clients/clients.routes";
-import serviceOrdersRoutes from "../domains/service-orders/service-orders.routes";
-import authRoutes from "../domains/auth/auth.routes";
+import clientsRoutes from "../domains/clients/clients.routes.js";
+import serviceOrdersRoutes from "../domains/service-orders/service-orders.routes.js";
+import authRoutes from "../domains/auth/auth.routes.js";
 
 const app = express();
 

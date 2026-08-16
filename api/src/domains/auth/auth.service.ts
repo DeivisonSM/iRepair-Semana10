@@ -1,7 +1,7 @@
 import bcrypt from "bcrypt";
 
-import { prisma } from "../../config/prismaClient";
-import { generateAccessToken, generateRefreshToken } from "../../utils/token";
+import { prisma } from "../../config/prismaClient.js";
+import { generateAccessToken, generateRefreshToken } from "../../utils/token.js";
 
 const SALT_ROUNDS = 10;
 
